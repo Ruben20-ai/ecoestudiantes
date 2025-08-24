@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoEstudiantes — Recursos y Calculadoras</title>
+  <meta name="description" content="Portal sencillo para estudiantes de Economía: apuntes, recursos, calculadoras e información útil." />
+  <style>
+    :root{
+      --bg:#0b132b; /* azul oscuro sobrio */
+      --panel:#1c2541;
+      --accent:#3a86ff;
+      --text:#e9edf1;
+      --muted:#b8c1cc;
+      --success:#2ec4b6;
+      --warning:#ffbe0b;
+      --danger:#ef476f;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{position:sticky;top:0;z-index:10;background:rgba(12,18,43,.85);backdrop-filter:blur(6px);border-bottom:1px solid #233}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 1rem}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;gap:.6rem;align-items:center}
+    .brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6ee7ff);display:grid;place-items:center;font-weight:700;color:#0b132b}
+    .brand h1{font-size:1.05rem;margin:0}
+    .nav a{margin-left:1rem;font-weight:600}
+    .hero{padding:2.5rem 0 1.5rem;background:radial-gradient(60% 60% at 10% 10%,#163158,transparent),linear-gradient(180deg,#0b132b, #0b132b)}
+    .hero h2{font-size:1.8rem;margin:.2rem 0}
+    .hero p{color:var(--muted);max-width:60ch}
+    .grid{display:grid;gap:1rem}
+    @media(min-width:720px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}.grid.cols-2{grid-template-columns:repeat(2,1fr)}}
+    section{padding:1.5rem 0;border-top:1px solid #1b2a41}
+    .card{background:var(--panel);border:1px solid #2a3a55;border-radius:14px;padding:1rem}
+    .card h3{margin-top:0}
+    .tag{display:inline-block;padding:.16rem .5rem;border-radius:999px;border:1px solid #2a3a55;color:var(--muted);font-size:.8rem}
+    .btn{display:inline-block;padding:.6rem .9rem;border-radius:10px;font-weight:700;background:var(--accent);color:#071018;border:none;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid #2a3a55}
+    .kpi{display:flex;gap:1rem;flex-wrap:wrap}
+    .kpi .item{flex:1 1 140px;background:#13203a;border:1px solid #243958;border-radius:14px;padding:.9rem}
+    .kpi .n{font-size:1.3rem;font-weight:800}
+    footer{padding:2rem 0;color:#98a3b1}
+    input,select,textarea{width:100%;background:#0f1b33;color:var(--text);border:1px solid #243958;border-radius:10px;padding:.6rem}
+    label{font-size:.9rem;color:var(--muted)}
+    .calc-row{display:grid;gap:.8rem}
+    @media(min-width:680px){.calc-row{grid-template-columns:repeat(3,1fr)}}
+    .note{font-size:.9rem;color:var(--muted)}
+    .list-clean{margin:0;padding-left:1rem}
+    .list-clean li{margin:.4rem 0}
+    .resource{display:flex;align-items:flex-start;gap:.8rem}
+    .resource .dot{width:10px;height:10px;border-radius:999px;background:var(--success);margin-top:.45rem}
+    .small{font-size:.9rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">Eϵ</div>
+        <h1>EcoEstudiantes</h1>
+      </div>
+      <nav>
+        <a href="#recursos">Recursos</a>
+        <a href="#calculadoras">Calculadoras</a>
+        <a href="#biblioteca">Biblioteca</a>
+        <a href="#blog">Blog</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">Proyecto estudiantil</span>
+      <h2>Portal para estudiantes de Economía</h2>
+      <p>
+        Aquí centralizas apuntes, guías de estudio, enlaces a fuentes confiables (BCE, INEC, CEPAL, Banco Mundial), y calculadoras interactivas para practicar conceptos como inflación, crecimiento y elasticidades.
+      </p>
+      <div class="kpi">
+        <div class="item"><div class="n" id="kpi-art">0</div><div class="small">Artículos publicados</div></div>
+        <div class="item"><div class="n" id="kpi-res">0</div><div class="small">Recursos añadidos</div></div>
+        <div class="item"><div class="n" id="kpi-visit">0</div><div class="small">Visitas (manual)</div></div>
+      </div>
+      <p class="small">Consejo: empieza simple. Luego añade secciones y mejora el diseño con tus colores y logotipo.</p>
+    </section>
+
+    <section id="recursos">
+      <h2>Recursos oficiales</h2>
+      <div class="grid cols-3">
+        <article class="card resource">
+          <div class="dot" aria-hidden="true"></div>
+          <div>
+            <h3>Banco Central del Ecuador (BCE)</h3>
+            <p class="small">Series de PIB, inflación, balanza de pagos, política monetaria.</p>
+            <a class="btn" href="https://contenido.bce.fin.ec/" target="_blank" rel="noopener">Abrir BCE</a>
+          </div>
+        </article>
+        <article class="card resource">
+          <div class="dot" aria-hidden="true" style="background:var(--warning)"></div>
+          <div>
+            <h3>INEC</h3>
+            <p class="small">Estadísticas oficiales: empleo, pobreza, canasta básica, censos.</p>
+            <a class="btn" href="https://www.ecuadorencifras.gob.ec/" target="_blank" rel="noopener">Abrir INEC</a>
+          </div>
+        </article>
+        <article class="card resource">
+          <div class="dot" aria-hidden="true" style="background:var(--accent)"></div>
+          <div>
+            <h3>CEPALstat</h3>
+            <p class="small">Indicadores económicos y sociales de América Latina y el Caribe.</p>
+            <a class="btn" href="https://statistics.cepal.org/portal/cepalstat/" target="_blank" rel="noopener">Abrir CEPAL</a>
+          </div>
+        </article>
+        <article class="card resource">
+          <div class="dot" aria-hidden="true" style="background:var(--danger)"></div>
+          <div>
+            <h3>Banco Mundial (Data)</h3>
+            <p class="small">Datos comparables internacionalmente: crecimiento, comercio, inflación.</p>
+            <a class="btn" href="https://data.worldbank.org/" target="_blank" rel="noopener">Abrir World Bank</a>
+          </div>
+        </article>
+        <article class="card resource">
+          <div class="dot" aria-hidden="true" style="background:#9b5de5"></div>
+          <div>
+            <h3>IMF Data</h3>
+            <p class="small">Finanzas públicas, sector externo y precios a nivel global.</p>
+            <a class="btn" href="https://www.imf.org/en/Data" target="_blank" rel="noopener">Abrir IMF</a>
+          </div>
+        </article>
+        <article class="card resource">
+          <div class="dot" aria-hidden="true" style="background:#06d6a0"></div>
+          <div>
+            <h3>OECD Library</h3>
+            <p class="small">Informes y estadísticas (útil para comparaciones regionales).</p>
+            <a class="btn" href="https://www.oecd-ilibrary.org/" target="_blank" rel="noopener">Abrir OECD</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="calculadoras">
+      <h2>Calculadoras rápidas</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Inflación (% Δ IPC)</h3>
+          <p class="note">Fórmula: <em>((IPC<sub>t</sub> − IPC<sub>t-1</sub>)/IPC<sub>t-1</sub>) × 100</em></p>
+          <div class="calc-row">
+            <label>IPC periodo anterior <input id="ipcPrev" type="number" step="any" placeholder="Ej. 140.2" /></label>
+            <label>IPC periodo actual <input id="ipcNow" type="number" step="any" placeholder="Ej. 143.1" /></label>
+            <button class="btn" onclick="calcInflacion()">Calcular</button>
+          </div>
+          <p id="resInflacion" class="small"></p>
+        </article>
+        <article class="card">
+          <h3>Tasa de crecimiento real del PIB</h3>
+          <p class="note">Aproximación: <em>((PIB<sub>t</sub> − PIB<sub>t-1</sub>)/PIB<sub>t-1</sub>) × 100</em></p>
+          <div class="calc-row">
+            <label>PIB periodo anterior <input id="pibPrev" type="number" step="any" placeholder="Ej. 105.3" /></label>
+            <label>PIB periodo actual <input id="pibNow" type="number" step="any" placeholder="Ej. 109.8" /></label>
+            <button class="btn" onclick="calcCrecimiento()">Calcular</button>
+          </div>
+          <p id="resCrec" class="small"></p>
+        </article>
+        <article class="card">
+          <h3>Elasticidad precio de la demanda (punto)</h3>
+          <p class="note">Fórmula punto: <em>E = (dQ/dP) × (P/Q)</em>. Con incrementos: <em>E ≈ (ΔQ/ΔP) × (P̄/Q̄)</em></p>
+          <div class="calc-row">
+            <label>Q1 <input id="q1" type="number" step="any" placeholder="Ej. 100" /></label>
+            <label>Q2 <input id="q2" type="number" step="any" placeholder="Ej. 92" /></label>
+            <label>P1 <input id="p1" type="number" step="any" placeholder="Ej. 10" /></label>
+            <label>P2 <input id="p2" type="number" step="any" placeholder="Ej. 11" /></label>
+            <button class="btn" onclick="calcElasticidad()">Calcular</button>
+          </div>
+          <p id="resElas" class="small"></p>
+        </article>
+        <article class="card">
+          <h3>CAGR (tasa media de crecimiento anual)</h3>
+          <p class="note"><em>CAGR = (VF / VI)^(1/n) − 1</em></p>
+          <div class="calc-row">
+            <label>Valor inicial (VI) <input id="vi" type="number" step="any" placeholder="Ej. 100" /></label>
+            <label>Valor final (VF) <input id="vf" type="number" step="any" placeholder="Ej. 135" /></label>
+            <label>Años (n) <input id="n" type="number" step="any" placeholder="Ej. 3" /></label>
+            <button class="btn" onclick="calcCAGR()">Calcular</button>
+          </div>
+          <p id="resCagr" class="small"></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="biblioteca">
+      <h2>Biblioteca (apuntes y lecturas)</h2>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>Microeconomía</h3>
+          <ul class="list-clean">
+            <li>Teoría del consumidor (preferencias, utilidad, TMS).</li>
+            <li>Teoría de la firma (costos, oferta, equilibrio competitivo).</li>
+            <li>Elasticidades y excedentes.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Macroeconomía</h3>
+          <ul class="list-clean">
+            <li>Cuentas nacionales y oferta-utilización.</li>
+            <li>Modelo IS–LM y demanda agregada.</li>
+            <li>Inflación, desempleo y regla de Taylor.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Econometría</h3>
+          <ul class="list-clean">
+            <li>MCO, supuestos clásicos y diagnóstico.</li>
+            <li>Series de tiempo: ARIMA básico.</li>
+            <li>Diseños cuasi-experimentales (RDD, DiD) — introducción.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Economía ecuatoriana</h3>
+          <ul class="list-clean">
+            <li>Matriz productiva y balanza comercial.</li>
+            <li>Política fiscal y regla de sostenibilidad.</li>
+            <li>Mercado laboral, subempleo y pobreza (INEC).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="blog">
+      <h2>Blog / Novedades</h2>
+      <div class="grid cols-2" id="posts">
+        <!-- Ejemplos de tarjetas de post -->
+        <article class="card">
+          <h3>Cómo leer un cuadro oferta-utilización</h3>
+          <p class="small">Guía rápida para interpretar la estructura productiva y el uso intermedio.</p>
+          <button class="btn ghost" onclick="sumarArticulos()">Marcar como leído</button>
+        </article>
+        <article class="card">
+          <h3>Pasos para descargar series del BCE</h3>
+          <p class="small">Ruta típica: Estadísticas &rarr; Series Temporales &rarr; Buscar indicador.</p>
+          <button class="btn ghost" onclick="sumarRecursos()">Agregar a recursos</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <div class="grid cols-2">
+        <form class="card" onsubmit="handleContacto(event)">
+          <h3>Escríbenos</h3>
+          <label>Nombre
+            <input id="c-nombre" required placeholder="Tu nombre" />
+          </label>
+          <label>Correo
+            <input id="c-mail" type="email" required placeholder="tucorreo@ejemplo.com" />
+          </label>
+          <label>Mensaje
+            <textarea id="c-msg" rows="4" required placeholder="¿En qué podemos ayudarte?"></textarea>
+          </label>
+          <button class="btn" type="submit">Enviar</button>
+          <p class="note">*Esto abre tu cliente de correo para enviarnos el mensaje.</p>
+        </form>
+        <div class="card">
+          <h3>Cómo contribuir</h3>
+          <ol class="small">
+            <li>Comparte apuntes en PDF y enlaces útiles.</li>
+            <li>Propón nuevas calculadoras (macro, micro, finanzas públicas).</li>
+            <li>Redacta entradas breves con gráficos o tablas.</li>
+          </ol>
+          <p class="small">Sugerencia: usa Google Drive para alojar apuntes y enlázalos aquí.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© <span id="year"></span> EcoEstudiantes — Hecho con HTML, CSS y un poco de JavaScript. </p>
+  </footer>
+
+  <script>
+    // Utilidades simples para que la página "viva"
+    const $ = (id)=>document.getElementById(id);
+    const fmt = (n)=> isFinite(n) ? new Intl.NumberFormat('es-EC',{maximumFractionDigits:2}).format(n) : '—';
+
+    // KPIs manuales (simulan progreso)
+    let kArt = 0, kRes = 0, kVis = 0;
+    function renderKPIs(){
+      $('kpi-art').textContent = kArt;
+      $('kpi-res').textContent = kRes;
+      $('kpi-visit').textContent = kVis;
+    }
+    function sumarArticulos(){kArt++; renderKPIs();}
+    function sumarRecursos(){kRes++; renderKPIs();}
+    function sumarVisita(){kVis++; renderKPIs();}
+
+    // Calculadora: Inflación
+    function calcInflacion(){
+      const a = parseFloat($('ipcPrev').value);
+      const b = parseFloat($('ipcNow').value);
+      if(!(a>0) || !(b>0)){ $('resInflacion').textContent = 'Ingresa valores válidos.'; return; }
+      const r = ((b - a) / a) * 100;
+      $('resInflacion').textContent = `Inflación: ${fmt(r)} %`;
+    }
+
+    // Calculadora: Crecimiento PIB
+    function calcCrecimiento(){
+      const a = parseFloat($('pibPrev').value);
+      const b = parseFloat($('pibNow').value);
+      if(!(a>0) || !(b>0)){ $('resCrec').textContent = 'Ingresa valores válidos.'; return; }
+      const r = ((b - a) / a) * 100;
+      $('resCrec').textContent = `Crecimiento real aproximado: ${fmt(r)} %`;
+    }
+
+    // Calculadora: Elasticidad precio (aprox. con medias)
+    function calcElasticidad(){
+      const q1 = parseFloat($('q1').value), q2 = parseFloat($('q2').value);
+      const p1 = parseFloat($('p1').value), p2 = parseFloat($('p2').value);
+      if(!(q1>0&&q2>0&&p1>0&&p2>0)){ $('resElas').textContent = 'Completa todos los campos.'; return; }
+      const dQ = q2 - q1, dP = p2 - p1, qBar = (q1+q2)/2, pBar = (p1+p2)/2;
+      if(dP === 0 || qBar === 0 || pBar === 0){ $('resElas').textContent = 'Verifica valores (ΔP no puede ser 0).'; return; }
+      const E = (dQ/dP) * (pBar/qBar);
+      $('resElas').textContent = `Elasticidad ≈ ${fmt(E)} (${Math.abs(E)>1 ? 'elástica' : 'inelástica'})`;
+    }
+
+    // Calculadora: CAGR
+    function calcCAGR(){
+      const vi = parseFloat($('vi').value), vf = parseFloat($('vf').value), n = parseFloat($('n').value);
+      if(!(vi>0&&vf>0&&n>0)){ $('resCagr').textContent = 'Completa todos los campos con valores > 0.'; return; }
+      const c = Math.pow(vf/vi, 1/n) - 1;
+      $('resCagr').textContent = `CAGR: ${fmt(c*100)} % anual`;
+    }
+
+    // Formulario de contacto: usa mailto
+    function handleContacto(e){
+      e.preventDefault();
+      const nombre = encodeURIComponent($('c-nombre').value);
+      const mail = encodeURIComponent($('c-mail').value);
+      const msg = encodeURIComponent($('c-msg').value);
+      const asunto = encodeURIComponent('Consulta desde EcoEstudiantes');
+      const cuerpo = encodeURIComponent(`Nombre: ${nombre}\nCorreo: ${mail}\n\nMensaje:\n${msg}`);
+      window.location.href = `mailto:ecoestudiantes@ejemplo.com?subject=${asunto}&body=${cuerpo}`;
+    }
+
+    // Inicializa
+    document.addEventListener('DOMContentLoaded', ()=>{
+      $('year').textContent = new Date().getFullYear();
+      sumarVisita();
+      renderKPIs();
+    });
+  </script>
+</body>
+</html>
